@@ -1,35 +1,35 @@
 {
-	"name": "react-native-simple-dialogs",
-	"version": "3.0.1",
-	"description": "⚛ Cross-platform simple dialogs for React Native based on the Modal component.",
-	"private": false,
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/douglasjunior/react-native-simple-dialogs.git"
-	},
-	"keywords": [
-		"react-native",
-		"android",
-		"ios",
-		"dialog",
-		"modal",
-		"popup",
+  "name": "react-native-simple-dialogs",
+  "version": "3.0.1",
+  "description": "⚛ Cross-platform simple dialogs for React Native based on the Modal component.",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/douglasjunior/react-native-simple-dialogs.git"
+  },
+  "keywords": [
+    "react-native",
+    "android",
+    "ios",
+    "dialog",
+    "modal",
+    "popup",
     "confirm",
     "progress"
-	],
-	"author": "Douglas Nassif Roma Junior",
-	"license": "MIT",
-	"bugs": {
-		"url": "https://github.com/douglasjunior/react-native-simple-dialogs/issues"
-	},
-	"homepage": "https://github.com/douglasjunior/react-native-simple-dialogs",
+  ],
+  "author": "Douglas Nassif Roma Junior",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/douglasjunior/react-native-simple-dialogs/issues"
+  },
+  "homepage": "https://github.com/douglasjunior/react-native-simple-dialogs",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
-	"main": "src",
+  "main": "src",
+  "react-native": "src",
   "scripts": {
-    "build": "tsc",
-    "publish-script": "node scripts/publish.js"
+    "build": "tsc"
   },
   "peerDependencies": {
     "react-native": ">=0.44"
@@ -39,7 +39,7 @@
     "@babel/preset-env": "^7.20.0",
     "@babel/runtime": "^7.20.0",
     "@react-native-community/eslint-config": "^3.2.0",
-    "@tsconfig/react-native": "^2.0.2",
+    "@react-native/typescript-config": "0.88.1",
     "@types/jest": "^29.2.1",
     "@types/react": "^18.0.24",
     "@types/react-test-renderer": "^18.0.0",
@@ -51,6 +51,7 @@
     "react": "18.2.0",
     "react-native": "0.71.4",
     "react-test-renderer": "18.2.0",
-    "typescript": "4.8.4"
-  }
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "yarn@1.22.22"
 }
