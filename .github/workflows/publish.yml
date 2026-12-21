@@ -4,10 +4,12 @@
 # package.json before `npm publish`, and then committed back to the default
 # branch so the repository matches what is on npm.
 #
-# The published package.json points `main` and `types` to the compiled `dist/`
-# folder. That change only exists in the workflow workspace: the commit pushed
-# back to the default branch carries just the new version, so `main` and
-# `react-native` keep pointing to `src` in the repository.
+# The package ships three flavors: `react-native` points to `src` (TypeScript,
+# bundled by Metro), `main` to `dist/commonjs` (Node and Jest) and `module` to
+# `dist/module` (ESM for other bundlers, with the type declarations). Those
+# `main`/`module`/`types` values only exist in the workflow workspace: the
+# commit pushed back to the default branch carries just the new version, so
+# `main` and `react-native` keep pointing to `src` in the repository.
 #
 # Authentication uses npm Trusted Publishing (OIDC), so no token is stored in
 # GitHub. One-time setup on npmjs.com → package → Settings → Trusted Publisher:
@@ -78,8 +80,8 @@ jobs:
 
       - run: yarn build
 
-      - name: Point main and types to dist
-        run: npm pkg set main=dist types=dist
+      - name: Point main, module and types to dist
+        run: npm pkg set main=dist/commonjs module=dist/module types=dist/module
 
       - name: Publish to npm
         run: npm publish --access public --tag "${{ github.event.release.prerelease && 'next' || 'latest' }}"

@@ -29,7 +29,9 @@
   "main": "src",
   "react-native": "src",
   "scripts": {
-    "build": "tsc"
+    "build": "yarn build:module && yarn build:commonjs",
+    "build:module": "tsc",
+    "build:commonjs": "tsc -p tsconfig.commonjs.json"
   },
   "peerDependencies": {
     "react-native": ">=0.44"

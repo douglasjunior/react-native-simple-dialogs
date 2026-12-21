@@ -9,3 +9,5 @@ node_modules/
 __tests__/
 screenshots/
 Sample/
+tsconfig.commonjs.json
+.eslintignore
