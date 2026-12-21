@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/cover.svg" alt="React Native Simple Dialogs - Cross-platform modal dialogs for React Native" width="800">
+  <img src="https://raw.githubusercontent.com/douglasjunior/react-native-simple-dialogs/master/docs/cover.svg" alt="React Native Simple Dialogs - Cross-platform modal dialogs for React Native" width="800">
   <br>
   <sub>Cross-platform simple dialogs for React Native based on the native Modal component.</sub>
 </p>
@@ -499,7 +499,7 @@ See the full [license file](LICENSE).
 
 <p align="center">
   <a href="https://douglasjunior.work">
-    <img src="docs/portfolio-banner.svg" alt="Discover more open source projects by Douglas Junior" width="800" />
+    <img src="https://raw.githubusercontent.com/douglasjunior/react-native-simple-dialogs/master/docs/portfolio-banner.svg" alt="Discover more open source projects by Douglas Junior" width="800" />
   </a>
 </p>
 

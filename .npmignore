@@ -11,3 +11,5 @@ screenshots/
 Sample/
 tsconfig.commonjs.json
 .eslintignore
+docs/
+DEPENDENTS.md
