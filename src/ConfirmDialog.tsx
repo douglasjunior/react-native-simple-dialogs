@@ -82,13 +82,13 @@ const getButtonBackgroundColor = (
     return DEFAULT_BACKGROUND_COLOR_BUTTON;
   }
 
-  const {backgroundColor, backgroundColorDisabled} = StyleSheet.flatten(style);
+  const flattenStyle = StyleSheet.flatten(style);
 
   if (disabled) {
-    return backgroundColorDisabled;
+    return flattenStyle?.backgroundColorDisabled;
   }
 
-  return backgroundColor;
+  return flattenStyle?.backgroundColor;
 };
 
 const getButtonTextColor = (buttonProps: ConfirmDialogButtonPropsType) => {
@@ -98,13 +98,13 @@ const getButtonTextColor = (buttonProps: ConfirmDialogButtonPropsType) => {
     return DEFAULT_COLOR_BUTTON;
   }
 
-  const {color, colorDisabled} = StyleSheet.flatten(titleStyle);
+  const flattenStyle = StyleSheet.flatten(titleStyle);
 
   if (disabled) {
-    return colorDisabled;
+    return flattenStyle?.colorDisabled;
   }
 
-  return color;
+  return flattenStyle?.color;
 };
 
 const getButtonStyle = (
@@ -173,7 +173,7 @@ const getButtonTextStyle = (
   });
 };
 
-const ConfirmDialog = (props: ConfirmDialogPropsType): JSX.Element => {
+const ConfirmDialog = (props: ConfirmDialogPropsType): React.JSX.Element => {
   const {
     children,
     negativeButton,

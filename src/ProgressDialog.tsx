@@ -47,7 +47,7 @@ export type ProgressDialogPropsType = DialogPropsType & {
   activityIndicatorStyle?: ActivityIndicatorProps['style'];
 };
 
-const ProgressDialog = (props: ProgressDialogPropsType): JSX.Element => {
+const ProgressDialog = (props: ProgressDialogPropsType): React.JSX.Element => {
   const {
     message,
     messageStyle,

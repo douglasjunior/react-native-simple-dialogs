@@ -22,15 +22,26 @@
  * SOFTWARE.
  */
 
-import React, {useState} from 'react';
-import {Alert, Button, Image, StyleSheet, Text, View} from 'react-native';
+import {useState} from 'react';
+import {
+  Alert,
+  Button,
+  Image,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import {
   Dialog,
   ProgressDialog,
   ConfirmDialog,
 } from 'react-native-simple-dialogs';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 const styles = StyleSheet.create({
   container: {
@@ -57,7 +68,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export default function App() {
+function AppContent() {
   const insets = useSafeAreaInsets();
 
   const [showDialog, setShowDialog] = useState(false);
@@ -133,7 +144,7 @@ export default function App() {
         visible={showDialog}>
         <Image
           source={{
-            uri: 'https://facebook.github.io/react-native/img/header_logo.png',
+            uri: 'https://reactnative.dev/img/tiny_logo.png',
           }}
           style={{
             width: 99,
@@ -187,5 +198,14 @@ export default function App() {
         visible={showProgress}
       />
     </View>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar barStyle="dark-content" />
+      <AppContent />
+    </SafeAreaProvider>
   );
 }
