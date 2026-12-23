@@ -111,7 +111,7 @@ export type DialogPropsType = {
   importantForAccessibility?: ModalProps['importantForAccessibility'];
   /** Role communicates the purpose of a component to the user of an assistive technology */
   role?: ModalProps['role'];
-  /** Specifies whether the dialog moves out of the way of the keyboard. @default false */
+  /** Specifies whether the dialog moves out of the way of the keyboard @default false */
   avoidKeyboard?: boolean;
   /** Determines whether the keyboard gets dismissed in response to a drag */
   keyboardDismissMode?: ScrollViewProps['keyboardDismissMode'];
