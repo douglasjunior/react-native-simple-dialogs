@@ -376,6 +376,7 @@ The base dialog component upon which `ConfirmDialog` and `ProgressDialog` are bu
 | `supportedOrientations` | `ModalProps['supportedOrientations']` | `['portrait']` | Supported orientations on iOS (e.g. `'portrait'`, `'landscape'`). |
 | `onOrientationChange` | `() => void` | `undefined` | iOS callback triggered on device orientation changes while the dialog is visible. |
 | `statusBarTranslucent` | `boolean` | `undefined` | Android: Determines whether the modal backdrop extends underneath the system status bar. |
+| `avoidKeyboard` | `boolean` | `false` | Specifies whether the dialog moves out of the way of the keyboard. (Known issues when enabled: Darkened overlay does not extend behind translucent keyboard in iOS. On Android without edge-to-edge, dialogs sometimes sit slightly below center, and dialogs with ScrollViews may be a bit too tall.) |
 | `keyboardDismissMode` | `'none' \| 'on-drag' \| 'interactive'` | `undefined` | Determines whether the keyboard is dismissed in response to a drag. |
 | `keyboardShouldPersistTaps` | `'always' \| 'never' \| 'handled' \| boolean` | `undefined` | Controls whether the keyboard stays visible after tapping inside the dialog scroll view. |
 | `contentInsetAdjustmentBehavior` | `ScrollViewProps['contentInsetAdjustmentBehavior']` | `'never'` | Specifies how safe area insets modify the scroll area. |

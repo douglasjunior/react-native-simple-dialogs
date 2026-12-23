@@ -30,6 +30,7 @@ import {
   Text,
   Platform,
   ScrollView,
+  KeyboardAvoidingView,
   StyleProp,
   ViewStyle,
   TextStyle,
@@ -44,6 +45,7 @@ const DEFAULT_OVERLAY_PADDING = 24;
 export const dialogDefaultProps: DialogPropsType = {
   visible: false,
   onRequestClose: () => null,
+  avoidKeyboard: false,
   contentInsetAdjustmentBehavior: 'never',
 };
 
@@ -109,6 +111,8 @@ export type DialogPropsType = {
   importantForAccessibility?: ModalProps['importantForAccessibility'];
   /** Role communicates the purpose of a component to the user of an assistive technology */
   role?: ModalProps['role'];
+  /** Specifies whether the dialog moves out of the way of the keyboard @default false */
+  avoidKeyboard?: boolean;
   /** Determines whether the keyboard gets dismissed in response to a drag */
   keyboardDismissMode?: ScrollViewProps['keyboardDismissMode'];
   /** Determines when the keyboard should stay visible after a tap */
@@ -154,6 +158,7 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
     overlayStyle,
     supportedOrientations,
     statusBarTranslucent,
+    avoidKeyboard,
     keyboardDismissMode,
     keyboardShouldPersistTaps,
     contentInsetAdjustmentBehavior,
@@ -235,6 +240,8 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
     );
   };
 
+  const OverlayContainer = avoidKeyboard ? KeyboardAvoidingView : View;
+
   const dialogBackgroundColor = OS === 'ios' ? '#e8e8e8' : '#ffffff';
   const dialogBorderRadius = OS === 'ios' ? 5 : 1;
 
@@ -270,7 +277,8 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
         keyboardDismissMode={keyboardDismissMode}
         keyboardShouldPersistTaps={keyboardShouldPersistTaps}
         contentInsetAdjustmentBehavior={contentInsetAdjustmentBehavior}>
-        <View
+        <OverlayContainer
+          {...(avoidKeyboard ? {behavior: 'height' as const} : null)}
           style={[
             {
               flex: 1,
@@ -308,7 +316,7 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
           </View>
 
           {renderOutsideTouchable()}
-        </View>
+        </OverlayContainer>
       </ScrollView>
     </Modal>
   );
