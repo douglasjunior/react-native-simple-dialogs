@@ -135,7 +135,7 @@ const applySafeAreaInset = (inset?: number): number => {
     : DEFAULT_OVERLAY_PADDING;
 };
 
-const Dialog = (props: DialogPropsType): JSX.Element => {
+const Dialog = (props: DialogPropsType): React.JSX.Element => {
   const {
     testID,
     accessible,

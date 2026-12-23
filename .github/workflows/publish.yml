@@ -1,0 +1,42 @@
+# Publishes the package to npm whenever a GitHub release is published, using the
+# shared workflow in douglasjunior/workflows (see its README, "npm publish").
+#
+# The version comes from the release tag (`1.2.3` or `v1.2.3`). A release marked
+# as pre-release goes to the `next` dist-tag, any other to `latest`. After
+# publishing, douglasjunior-bot commits the version back to the default branch.
+#
+# The package ships three flavors: Metro reads `react-native` (TypeScript in
+# `src`), Node and Jest read `main` (CommonJS in `dist/commonjs`) and bundlers
+# read `module` (ES modules in `dist/module`, with the type declarations). The
+# published package.json points those fields to `dist`; in the repository `main`
+# keeps pointing to `src`.
+#
+# Authentication uses npm Trusted Publishing (OIDC). On npmjs.com → package →
+# Settings → Trusted Publisher:
+#   Provider: GitHub Actions · Repository: douglasjunior/react-native-simple-dialogs
+#   Workflow filename: publish.yml · Environment: (leave empty)
+# npm checks the name of this file, not of the shared workflow, so keep it.
+
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing and provenance
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    uses: douglasjunior/workflows/.github/workflows/npm-publish.yml@v1
+    with:
+      publish-fields: main=dist/commonjs module=dist/module types=dist/module
+    secrets:
+      app-client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+      app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

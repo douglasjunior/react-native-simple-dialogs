@@ -36,7 +36,9 @@ const {OS} = Platform;
 export type TouchableEffectPropsType = TouchableNativeFeedbackProps &
   TouchableOpacityProps;
 
-const TouchableEffect = (props: TouchableEffectPropsType): JSX.Element => {
+const TouchableEffect = (
+  props: TouchableEffectPropsType,
+): React.JSX.Element => {
   if (OS === 'android') {
     return <TouchableNativeFeedback {...props} />;
   }
