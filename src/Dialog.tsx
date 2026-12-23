@@ -123,12 +123,6 @@ export type DialogPropsType = {
   safeAreaInsets?: EdgeInsets;
 };
 
-type OverlayViewPropsType = {
-  avoidKeyboard: boolean;
-  style: React.CSSProperties;
-  children: React.ReactNode;
-}
-
 const applySafeAreaInset = (inset?: number): number => {
   return typeof inset === 'number'
     ? inset + DEFAULT_OVERLAY_PADDING
@@ -246,23 +240,7 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
     );
   };
 
-  const OverlayView =
-    ({avoidKeyboard, style, children}: OverlayViewPropsType): JSX.Element => {
-
-    if (avoidKeyboard) {
-      return (
-        <KeyboardAvoidingView behavior="height" style={style}>
-          {children}
-        </KeyboardAvoidingView>
-      );
-    } else {
-      return (
-        <View style={style}>
-          {children}
-        </View>
-      );
-    }
-  };
+  const OverlayContainer = avoidKeyboard ? KeyboardAvoidingView : View;
 
   const dialogBackgroundColor = OS === 'ios' ? '#e8e8e8' : '#ffffff';
   const dialogBorderRadius = OS === 'ios' ? 5 : 1;
@@ -299,8 +277,8 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
         keyboardDismissMode={keyboardDismissMode}
         keyboardShouldPersistTaps={keyboardShouldPersistTaps}
         contentInsetAdjustmentBehavior={contentInsetAdjustmentBehavior}>
-        <OverlayView
-          avoidKeyboard={avoidKeyboard}
+        <OverlayContainer
+          {...(avoidKeyboard ? {behavior: 'height' as const} : null)}
           style={[
             {
               flex: 1,
@@ -338,7 +316,7 @@ const Dialog = (props: DialogPropsType): React.JSX.Element => {
           </View>
 
           {renderOutsideTouchable()}
-        </OverlayView>
+        </OverlayContainer>
       </ScrollView>
     </Modal>
   );
